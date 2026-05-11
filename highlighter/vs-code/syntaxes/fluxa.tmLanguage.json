@@ -1,0 +1,85 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Fluxa",
+  "scopeName": "source.fluxa",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#declarations" },
+    { "include": "#block_references" },
+    { "include": "#method_calls" },
+    { "include": "#object_properties" },
+    { "include": "#keywords" },
+    { "include": "#types" },
+    { "include": "#constants" },
+    { "include": "#numbers" },
+    { "include": "#operators" }
+  ],
+  "repository": {
+    "comments": {
+      "match": "//.*$",
+      "name": "comment.line.double-slash.fluxa"
+    },
+    "strings": {
+      "begin": "\"",
+      "end": "\"",
+      "name": "string.quoted.double.fluxa",
+      "patterns": [
+        {
+          "match": "\\\\(n|t|\"|\\\\)",
+          "name": "constant.character.escape.fluxa"
+        }
+      ]
+    },
+    "declarations": {
+      "patterns": [
+        {
+          "match": "\\b(fn)\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\b",
+          "captures": {
+            "1": { "name": "keyword.declaration.function.fluxa" },
+            "2": { "name": "entity.name.function.fluxa" }
+          }
+        },
+        {
+          "match": "\\b(Block)\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\b",
+          "captures": {
+            "1": { "name": "keyword.declaration.class.fluxa" },
+            "2": { "name": "entity.name.class.fluxa" }
+          }
+        }
+      ]
+    },
+    "block_references": {
+      "match": "\\b([A-Z][a-zA-Z0-9_]*)\\b",
+      "name": "entity.name.type.class.fluxa"
+    },
+    "method_calls": {
+      "match": "\\b([a-zA-Z_][a-zA-Z0-9_]*)\\s*(?=\\()",
+      "name": "entity.name.function.fluxa"
+    },
+    "object_properties": {
+      "match": "\\b([a-zA-Z_][a-zA-Z0-9_]*)(?=\\.)",
+      "name": "variable.other.object.fluxa"
+    },
+    "keywords": {
+      "match": "\\b(return|if|else|while|for|import|as|in|typeof|prst|free|danger|err)\\b",
+      "name": "keyword.control.fluxa"
+    },
+    "types": {
+      "match": "\\b(int|float|str|bool|char|arr|dyn)\\b",
+      "name": "support.type.fluxa"
+    },
+    "constants": {
+      "match": "\\b(true|false|nil)\\b",
+      "name": "constant.language.fluxa"
+    },
+    "numbers": {
+      "match": "\\b[0-9]+(\\.[0-9]+)?\\b",
+      "name": "constant.numeric.fluxa"
+    },
+    "operators": {
+      "match": "==|!=|<=|>=|<|>|=|\\+|-|\\*|/|%",
+      "name": "keyword.operator.fluxa"
+    }
+  }
+}

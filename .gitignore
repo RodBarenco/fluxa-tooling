@@ -1,0 +1,8 @@
+# VS Code build artifacts
+highlighter/vs-code/node_modules/
+highlighter/vs-code/.vscode-test/
+*.vsix.bak
+
+# OS
+.DS_Store
+Thumbs.db

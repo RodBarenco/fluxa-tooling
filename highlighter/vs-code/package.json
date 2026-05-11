@@ -1,0 +1,39 @@
+{
+  "name": "fluxa-lang",
+  "displayName": "Fluxa Language Support",
+  "description": "Syntax highlighting for the Fluxa programming language",
+  "version": "0.1.0",
+  "publisher": "fluxa-dev",
+  "icon": "icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RodBarenco/fluxa-lang.git"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "fluxa",
+        "aliases": ["Fluxa", "fluxa"],
+        "extensions": [".flx"],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "fluxa-file.svg",
+          "dark": "fluxa-file.svg"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "fluxa",
+        "scopeName": "source.fluxa",
+        "path": "./syntaxes/fluxa.tmLanguage.json"
+      }
+    ]
+  }
+}
